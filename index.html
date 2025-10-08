@@ -1,0 +1,77 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+</head>
+
+<body>
+
+    <div class="container p-5 d-flex align-items-center justify-content-center flex-column text-center"
+        style="min-height: 100vh; background-color: rgb(224, 224, 237);">
+        <h1 class="text-center" style="color: rgb(17, 17, 86);">BMI Calculator</h1>
+
+        <form class="w-50 mt-5 card p-5 shadow" style="background-color: rgb(35, 138, 138);">
+            <input id="weight" type="text" class="form-control mb-3" placeholder="Enter weight(kg)">
+            <input id="height" type="text" class="form-control mt-2" placeholder="Enter height(M)">
+            <button type="button" onclick="input()" class="btn btn-dark mt-5 w-100">Calculate</button>
+        </form>
+
+        <div class="fw-bolder w-50 text-center p-3 mt-4 border rounded " id="output">
+
+        </div>
+    </div>
+
+</body>
+<script>
+    const input = () => {
+        const weight = parseFloat(document.getElementById('weight').value)
+        const height = parseFloat(document.getElementById('height').value)
+        console.log(weight);
+        if (weight && height) {
+
+            const bmi =weight / (height * height)
+            let category = ""
+            if (bmi < 18.5) {
+                category = "Underweight"
+               
+                document.getElementById('output').style.backgroundColor = "yellow"
+                console.log(category);
+
+
+            }
+
+            else if (bmi < 24.5) {
+                category = "NormalWeight"
+                // document.getElementById('output').style.color = "red"
+                document.getElementById('output').style.backgroundColor = "green"
+              
+            }
+            else if (bmi < 29.9) {
+                category = "Overweight"
+              
+                document.getElementById('output').style.backgroundColor = "orange"
+               
+            }
+            else {
+                category = "obsese"
+                document.getElementById('output').style.color = "red"
+                document.getElementById('output').style.backgroundColor = "red"
+               
+            }
+               document.getElementById('output').style.color="white"
+                  document.getElementById('output').innerHTML =`BMI:${bmi} and category:${category}`
+       
+    }
+     else {
+            document.getElementById('output').style.color = "red"
+            
+            document.getElementById('output').innerHTML = "enter valid weight and height"
+        }
+    }
+</script>
+
+</html>
